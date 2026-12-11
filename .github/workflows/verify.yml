@@ -1,0 +1,25 @@
+name: verify
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Run correctness tests
+        run: |
+          python3 tests/cases.py
+      - name: Run performance + cross-strategy tests
+        run: |
+          python3 tests/perf.py
+      - name: Smoke test on the classic example
+        run: |
+          printf '1\n3 50\n10 60\n20 100\n30 120\n' | python3 main.py > /tmp/smoke.out
+          printf '220\n' > /tmp/smoke.expected
+          diff -u /tmp/smoke.expected /tmp/smoke.out

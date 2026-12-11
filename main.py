@@ -261,7 +261,8 @@ def solve() -> None:
             items.append((nums[idx], nums[idx + 1]))
             idx += 2
         out.append(str(knapsack(items, cap)))
-    sys.stdout.write("\n".join(out))
+    out_text = "\n".join(out)
+        sys.stdout.write(out_text + "\n" if out_text else "")
 
 
 if __name__ == "__main__":
